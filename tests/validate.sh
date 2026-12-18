@@ -31,4 +31,10 @@ for pat in Fonts Colours Captions Pacing; do
   grep -qF -- "$pat" "$H" || { echo "house-style.md missing: $pat"; exit 1; }
 done
 
+echo "== README assertions"
+R=README.md
+for pat in 'claude plugin marketplace add durukan5252/durukann' 'claude plugin install durukann-video@durukann' 'claude plugin install hyperframes@durukann' '/make-video' 'https://github.com/heygen-com/hyperframes' 'Apache-2.0' 'MIT' 'house-style.md' 'bash tests/validate.sh'; do
+  grep -qF -- "$pat" "$R" || { echo "README.md missing: $pat"; exit 1; }
+done
+
 echo ALL PASS
