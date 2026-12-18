@@ -37,11 +37,12 @@ Ask one question at a time, and only for what is missing.
 - Topic only, no format: ask exactly one question: "Short or explainer?" Nothing else.
 - Format known, no topic or script: ask for the topic or script.
 - A script supplied: use it as written. Do not rewrite it.
+- Script but no format: ask exactly one question: "Short or explainer?" Nothing else.
 - Topic only and the format is known: write a tight script for that format, then continue.
 
 ### 3. Length check
 
-Estimate spoken length (about 2.5 words per second) against the format's range. If the script is too long for the format, say so, give the numbers, and propose a cut (what to drop or tighten, or switch format). Wait for the user's choice. Never truncate silently. If it is too short, say so and offer to extend.
+Estimate spoken length (about 2.5 words per second for English; slower languages such as Turkish need more time per word, so allow for that) against the format's range. If the script is too long for the format, say so, give the numbers, and propose a cut (what to drop or tighten, or switch format). Wait for the user's choice. Never truncate silently. If it is too short, say so and offer to extend.
 
 ### 4. Pick the output folder
 
@@ -50,9 +51,11 @@ Make a lowercase, hyphenated slug from the topic. Output goes to `videos/<slug>/
 ### 5. Build, check, render
 
 1. Read `references/house-style.md` (next to this file). Those are the user's editable defaults for fonts, colours, captions and pacing.
-2. Load `/hyperframes:hyperframes` and build the video inside the chosen folder through it, applying the format table above and the house style.
+2. Load `/hyperframes:hyperframes` and build the video inside the chosen folder through it, applying the format table above and the house style, including the Voice setting.
 3. Run HyperFrames' `check` and fix everything it reports before rendering. If a house-style value is invalid (a font that does not resolve, a bad colour, an impossible duration), rely on the `check` output and its fix hints, not guesses. Tell the user which style value was the problem.
 4. Render to MP4 through HyperFrames.
+
+Invoking `/make-video` is a request for the finished file. When the user supplied a script, tell HyperFrames to use it as written and to skip its storyline proposal. For a topic-only request, letting HyperFrames propose storylines is fine. Render without waiting for preview approval unless the user asked to review first. HyperFrames' own one-time consent questions (the usage note, plan usage) still apply; relay them to the user and carry on once answered.
 
 ### 6. Report
 

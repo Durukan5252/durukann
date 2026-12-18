@@ -13,6 +13,8 @@ claude plugin install durukann-video@durukann
 claude plugin install hyperframes@durukann
 ```
 
+If you already have HyperFrames installed from HeyGen's own marketplace, skip the `claude plugin install hyperframes@durukann` line.
+
 Then restart Claude Code (or reload plugins) so both skills are available. `/make-video` needs HyperFrames. If it is missing, the skill stops and prints the install commands instead of trying another way to render.
 
 ## Use
@@ -22,7 +24,7 @@ Then restart Claude Code (or reload plugins) so both skills are available. `/mak
 > Short about why cats knead
 ```
 
-Give a topic or a finished script. If you do not say which format you want, the skill asks "Short or explainer?" and nothing else. If your script is too long for the format, it tells you and proposes a cut. It does not trim anything on its own.
+Give a topic or a finished script. If you do not say which format you want, the skill asks "Short or explainer?". That is the only question this skill adds. HyperFrames may ask a one-time consent question of its own. If your script is too long for the format, it tells you and proposes a cut. It does not trim anything on its own.
 
 ## Output
 

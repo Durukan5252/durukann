@@ -20,8 +20,7 @@ S=plugins/durukann-video/skills/make-video/SKILL.md
 H=plugins/durukann-video/skills/make-video/references/house-style.md
 test -f "$S"
 test -f "$H"
-sed -n '1,/^---$/p;' "$S" >/dev/null
-grep -q '^name: make-video$' "$S"
+awk '/^---$/{n++; next} n==1' "$S" | grep -q '^name: make-video$' || { echo "SKILL.md frontmatter missing name: make-video"; exit 1; }
 grep -E '^description:' "$S" | grep -q 'Short'
 grep -E '^description:' "$S" | grep -q 'explainer'
 for pat in '1080x1920' '1920x1080' '/hyperframes:hyperframes' 'claude plugin install hyperframes@durukann' 'claude plugin marketplace add durukan5252/durukann' 'videos/<slug>' '<slug>-2' 'house-style.md' 'check' 'one question' 'propose a cut'; do
@@ -40,5 +39,11 @@ done
 echo "== LICENSE assertions"
 [ -f LICENSE ] || { echo "LICENSE missing"; exit 1; }
 grep -qF "MIT License" LICENSE || { echo "LICENSE is not MIT"; exit 1; }
+
+echo "== fix-wave assertions"
+grep -qF -- '## Voice' "$H" || { echo "house-style.md missing: ## Voice"; exit 1; }
+grep -qF -- 'npx hyperframes tts' "$H" || { echo "house-style.md missing: npx hyperframes tts"; exit 1; }
+grep -qF -- 'request for the finished file' "$S" || { echo "SKILL.md missing: request for the finished file"; exit 1; }
+grep -qF -- 'Script but no format' "$S" || { echo "SKILL.md missing: Script but no format"; exit 1; }
 
 echo ALL PASS
