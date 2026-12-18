@@ -15,4 +15,20 @@ jq -e '[.plugins[].name] | sort == ["durukann-video","hyperframes"]' "$M" >/dev/
 jq -e '.plugins[] | select(.name=="hyperframes") | .source == {"source":"github","repo":"heygen-com/hyperframes"}' "$M" >/dev/null
 jq -e '.name == "durukann-video"' plugins/durukann-video/.claude-plugin/plugin.json >/dev/null
 
+echo "== make-video skill assertions"
+S=plugins/durukann-video/skills/make-video/SKILL.md
+H=plugins/durukann-video/skills/make-video/references/house-style.md
+test -f "$S"
+test -f "$H"
+sed -n '1,/^---$/p;' "$S" >/dev/null
+grep -q '^name: make-video$' "$S"
+grep -E '^description:' "$S" | grep -q 'Short'
+grep -E '^description:' "$S" | grep -q 'explainer'
+for pat in '1080x1920' '1920x1080' '/hyperframes:hyperframes' 'claude plugin install hyperframes@durukann' 'claude plugin marketplace add durukan5252/durukann' 'videos/<slug>' '<slug>-2' 'house-style.md' 'check' 'one question' 'propose a cut'; do
+  grep -qF -- "$pat" "$S" || { echo "SKILL.md missing: $pat"; exit 1; }
+done
+for pat in Fonts Colours Captions Pacing; do
+  grep -qF -- "$pat" "$H" || { echo "house-style.md missing: $pat"; exit 1; }
+done
+
 echo ALL PASS
