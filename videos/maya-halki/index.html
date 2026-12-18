@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #0f172a;
+        --ink: #f8fafc;
+        --accent: #facc15;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      #root {
+        width: 100%;
+        height: 100%;
+        background: var(--ground);
+      }
+      #backdrop {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(ellipse 900px 700px at 50% 38%, rgba(250, 204, 21, 0.08), transparent 70%),
+          repeating-linear-gradient(0deg, rgba(248, 250, 252, 0.025) 0 2px, transparent 2px 64px),
+          var(--ground);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="36"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div id="backdrop" data-layout-ignore></div>
+      <div
+        id="sifir"
+        data-composition-id="sifir"
+        data-composition-src="compositions/sifir.html"
+        data-start="0"
+        data-duration="12"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="piramit"
+        data-composition-id="piramit"
+        data-composition-src="compositions/piramit.html"
+        data-start="12"
+        data-duration="12"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="kakao"
+        data-composition-id="kakao"
+        data-composition-src="compositions/kakao.html"
+        data-start="24"
+        data-duration="5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="bugun"
+        data-composition-id="bugun"
+        data-composition-src="compositions/bugun.html"
+        data-start="29"
+        data-duration="7"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

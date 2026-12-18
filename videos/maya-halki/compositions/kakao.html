@@ -1,0 +1,64 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Inter", sans-serif;
+      color: #f8fafc;
+    }
+    .kk-head {
+      position: absolute;
+      left: 120px;
+      width: 660px;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 84px;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+    .acc {
+      color: #facc15;
+    }
+    .kk-small {
+      position: absolute;
+      left: 120px;
+      width: 660px;
+      font-size: 40px;
+      font-weight: 700;
+      color: #cbd5e1;
+      line-height: 1.35;
+    }
+    .bean {
+      position: absolute;
+      width: 150px;
+      height: 96px;
+    }
+  </style>
+  <div id="root" data-composition-id="kakao" data-width="1080" data-height="1920">
+    <div id="kk-beans" style="position:absolute;left:120px;top:330px;width:768px;height:460px">
+      <svg class="bean" id="kk-b1" viewBox="0 0 150 96" style="left:40px;top:60px"><ellipse cx="75" cy="48" rx="70" ry="44" fill="#7c4a2d" /><path d="M20 48 C 55 30, 95 66, 130 48" stroke="#4a2a18" stroke-width="7" fill="none" /></svg>
+      <svg class="bean" id="kk-b2" viewBox="0 0 150 96" style="left:300px;top:20px"><ellipse cx="75" cy="48" rx="70" ry="44" fill="#8b5636" /><path d="M20 48 C 55 30, 95 66, 130 48" stroke="#4a2a18" stroke-width="7" fill="none" /></svg>
+      <svg class="bean" id="kk-b3" viewBox="0 0 150 96" style="left:560px;top:80px"><ellipse cx="75" cy="48" rx="70" ry="44" fill="#7c4a2d" /><path d="M20 48 C 55 30, 95 66, 130 48" stroke="#4a2a18" stroke-width="7" fill="none" /></svg>
+      <svg class="bean" id="kk-b4" viewBox="0 0 150 96" style="left:160px;top:240px"><ellipse cx="75" cy="48" rx="70" ry="44" fill="#8b5636" /><path d="M20 48 C 55 30, 95 66, 130 48" stroke="#4a2a18" stroke-width="7" fill="none" /></svg>
+      <svg class="bean" id="kk-b5" viewBox="0 0 150 96" style="left:440px;top:260px"><ellipse cx="75" cy="48" rx="70" ry="44" fill="#7c4a2d" /><path d="M20 48 C 55 30, 95 66, 130 48" stroke="#4a2a18" stroke-width="7" fill="none" /></svg>
+    </div>
+    <h2 id="kk-line" class="kk-head" style="top:800px;font-size:80px">
+      Kakao çekirdekleri <span class="acc">para</span> olarak kullanıldı.
+    </h2>
+    <div id="kk-drink" class="kk-small" style="top:1170px">Bir de içerlerdi: acı ve köpüklü.</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(
+      "#kk-beans .bean",
+      { opacity: 0, y: -160, rotation: -20 },
+      { opacity: 1, y: 0, rotation: 0, duration: 0.55, ease: "power4.out", stagger: 0.12 },
+      0,
+    );
+    tl.fromTo("#kk-line", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.5);
+    tl.to("#kk-beans .bean", { x: (i) => [-20, -135, -250, 295, 160][i], y: (i) => [140, 180, 120, -40, -60][i], rotation: 0, duration: 0.6, ease: "power2.inOut", stagger: 0.05 }, 2.2);
+    tl.fromTo("#kk-drink", { opacity: 0, color: "#64748b" }, { opacity: 1, color: "#cbd5e1", duration: 0.3, ease: "power2.out" }, 2.6);
+    tl.to("#root", { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power3.in" }, 4.75);
+    window.__timelines["kakao"] = tl;
+  </script>
+</template>

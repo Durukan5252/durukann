@@ -1,0 +1,112 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Inter", sans-serif;
+      color: #f8fafc;
+    }
+    .sf-head {
+      position: absolute;
+      left: 120px;
+      width: 660px;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 84px;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+    .sf-head .w {
+      display: inline-block;
+    }
+    .acc {
+      color: #facc15;
+    }
+    .sf-small {
+      position: absolute;
+      left: 120px;
+      width: 660px;
+      font-size: 40px;
+      font-weight: 700;
+      color: #cbd5e1;
+      line-height: 1.35;
+    }
+    .glyph {
+      position: absolute;
+      text-align: center;
+    }
+    .glyph .lbl {
+      margin-top: 18px;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 64px;
+    }
+  </style>
+  <div id="root" data-composition-id="sifir" data-width="1080" data-height="1920">
+    <!-- Beat 1 (0-5 s): hook, already on screen at frame 0 -->
+    <div id="sf-hook">
+      <svg id="sf-shell" viewBox="0 0 200 120" width="420" height="252" style="position:absolute;left:252px;top:330px">
+        <path d="M10 70 C 30 10, 170 10, 190 70 C 170 110, 30 110, 10 70 Z" fill="none" stroke="#facc15" stroke-width="7" />
+        <path d="M40 70 C 60 45, 140 45, 160 70" fill="none" stroke="#facc15" stroke-width="5" />
+        <path d="M55 82 C 75 66, 125 66, 145 82" fill="none" stroke="#facc15" stroke-width="5" />
+        <path d="M70 94 C 85 86, 115 86, 130 94" fill="none" stroke="#facc15" stroke-width="5" />
+      </svg>
+      <div id="sf-hook-cap" class="sf-small" style="top:620px;text-align:center;left:120px;width:768px">Maya rakamıyla: 0</div>
+      <h1 id="sf-hook-line" class="sf-head" style="top:720px">
+        <span class="w">Sıfırı</span> <span class="w">Avrupa'dan</span>
+        <span class="w acc">yüzyıllar</span> <span class="w acc">önce</span>
+        <span class="w">kullandılar.</span>
+      </h1>
+      <div id="sf-dates" class="sf-small" style="top:1150px">Maya: yaklaşık MS 350<br />Avrupa: yaklaşık MS 1200</div>
+    </div>
+
+    <!-- Beat 2 (5-12 s): dot, bar, shell -->
+    <div id="sf-num" style="opacity:0">
+      <h2 id="sf-num-title" class="sf-head" style="top:330px;font-size:72px;width:768px">
+        Rakamlar üç işaretten oluşur
+      </h2>
+      <div id="sf-g1" class="glyph" style="left:120px;top:560px;width:220px">
+        <svg viewBox="0 0 100 100" width="120" height="120"><circle cx="50" cy="50" r="34" fill="#f8fafc" /></svg>
+        <div class="lbl">1</div>
+      </div>
+      <div id="sf-g5" class="glyph" style="left:394px;top:560px;width:220px">
+        <svg viewBox="0 0 200 100" width="200" height="120"><rect x="8" y="34" width="184" height="32" rx="16" fill="#f8fafc" /></svg>
+        <div class="lbl">5</div>
+      </div>
+      <div id="sf-g0" class="glyph" style="left:640px;top:560px;width:248px">
+        <svg viewBox="0 0 200 120" width="200" height="120">
+          <path d="M10 70 C 30 10, 170 10, 190 70 C 170 110, 30 110, 10 70 Z" fill="none" stroke="#facc15" stroke-width="9" />
+          <path d="M45 72 C 70 50, 130 50, 155 72" fill="none" stroke="#facc15" stroke-width="7" />
+        </svg>
+        <div class="lbl acc">0</div>
+      </div>
+      <h2 id="sf-base" class="sf-head" style="top:900px">
+        <span class="acc">20</span>'lik bir sayı sistemi.
+      </h2>
+      <div id="sf-base-sub" class="sf-small" style="top:1130px">Biz 10'ar sayarız, onlar 20'şer saydı.</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Beat 1: hook visible at frame 0; the motion goes to the shell and the dates.
+    tl.set("#sf-hook", { opacity: 1 }, 0);
+    tl.fromTo("#sf-shell", { rotation: -6, scale: 0.96 }, { rotation: 0, scale: 1, duration: 1.2, ease: "power2.inOut" }, 0);
+    tl.fromTo("#sf-dates", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 2.4);
+    tl.to("#sf-hook-line .w", { opacity: 0, filter: "blur(8px)", duration: 0.18, stagger: 0.04, ease: "power3.in" }, 4.6);
+    tl.to(["#sf-shell", "#sf-hook-cap", "#sf-dates"], { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 4.7);
+    tl.set("#sf-hook", { opacity: 0 }, 5);
+
+    // Beat 2: the three signs arrive one by one, then the base-20 line.
+    tl.fromTo("#sf-num", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 5);
+    tl.fromTo("#sf-num-title", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 5.05);
+    tl.fromTo("#sf-g1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 5.6);
+    tl.fromTo("#sf-g5", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 6.3);
+    tl.fromTo("#sf-g0", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.4)" }, 7.0);
+    tl.fromTo("#sf-base", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 8.3);
+    tl.fromTo("#sf-base-sub", { opacity: 0, color: "#64748b" }, { opacity: 1, color: "#cbd5e1", duration: 0.3, ease: "power2.out" }, 9.0);
+    tl.to("#sf-num", { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power3.in" }, 11.75);
+
+    window.__timelines["sifir"] = tl;
+  </script>
+</template>
