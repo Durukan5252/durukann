@@ -1,0 +1,68 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Inter", sans-serif;
+      color: #f8fafc;
+    }
+    .bg-head {
+      position: absolute;
+      left: 120px;
+      width: 660px;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 84px;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+    .bg-head .w {
+      display: inline-block;
+    }
+    .bg-small {
+      position: absolute;
+      left: 120px;
+      width: 660px;
+      font-size: 40px;
+      font-weight: 700;
+      color: #cbd5e1;
+      line-height: 1.35;
+    }
+    .acc {
+      color: #facc15;
+    }
+  </style>
+  <div id="root" data-composition-id="bugun" data-width="1080" data-height="1920">
+    <!-- Beat A (0-2.6 s) -->
+    <h2 id="bg-left" class="bg-head" style="top:520px;width:768px;color:#94a3b8">
+      Büyük şehirlerin çoğu 9. yüzyılda terk edildi.
+    </h2>
+    <!-- Beat B (2.6-7 s) -->
+    <h2 id="bg-but" class="bg-head" style="top:330px;width:768px">
+      <span class="w">Ama</span> <span class="w">Maya'lar</span> <span class="w acc">kaybolmadı.</span>
+    </h2>
+    <div id="bg-big" class="bg-head" style="top:620px;width:768px;font-size:150px;line-height:1" >
+      <span class="acc">6 milyon+</span>
+    </div>
+    <div id="bg-sub" class="bg-small" style="top:820px;width:768px">Maya bugün Meksika ve Orta Amerika'da yaşıyor.</div>
+    <div id="bg-lang" class="bg-small" style="top:1000px">Yaklaşık 30 Maya dili hâlâ konuşuluyor.</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#bg-left", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.05);
+    tl.to("#bg-left", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 2.4);
+
+    tl.fromTo(
+      "#bg-but .w",
+      { opacity: 0, filter: "blur(6px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power4.out", stagger: 0.09 },
+      2.6,
+    );
+    tl.fromTo("#bg-big", { opacity: 0, scale: 0.85, transformOrigin: "0% 50%" }, { opacity: 1, scale: 1, duration: 0.5, ease: "expo.out" }, 3.4);
+    tl.fromTo("#bg-sub", { opacity: 0, color: "#64748b" }, { opacity: 1, color: "#cbd5e1", duration: 0.3, ease: "power2.out" }, 3.9);
+    tl.fromTo("#bg-lang", { opacity: 0, color: "#64748b" }, { opacity: 1, color: "#cbd5e1", duration: 0.3, ease: "power2.out" }, 4.5);
+
+    window.__timelines["bugun"] = tl;
+  </script>
+</template>

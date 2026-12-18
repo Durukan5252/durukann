@@ -1,0 +1,8 @@
+{
+  "name": "durukann-video",
+  "description": "Make YouTube Shorts and explainer videos with a /make-video skill that renders through HyperFrames.",
+  "version": "0.1.0",
+  "author": { "name": "durukan5252" },
+  "license": "MIT",
+  "keywords": ["youtube", "shorts", "video", "hyperframes"]
+}
