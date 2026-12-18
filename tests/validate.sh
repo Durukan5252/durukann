@@ -37,4 +37,8 @@ for pat in 'claude plugin marketplace add durukan5252/durukann' 'claude plugin i
   grep -qF -- "$pat" "$R" || { echo "README.md missing: $pat"; exit 1; }
 done
 
+echo "== LICENSE assertions"
+[ -f LICENSE ] || { echo "LICENSE missing"; exit 1; }
+grep -qF "MIT License" LICENSE || { echo "LICENSE is not MIT"; exit 1; }
+
 echo ALL PASS
